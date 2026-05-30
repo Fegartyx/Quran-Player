@@ -1,0 +1,50 @@
+name: quran_player
+description: A clean-architecture Quran (murottal) audio player built with Flutter & BLoC.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management (required by the test: BLoC)
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  # Networking — thin wrapper used; JSON parsing is hand-written to showcase
+  # our own implementation rather than leaning on codegen.
+  http: ^1.2.2
+
+  # Audio playback. Streaming remote MP3 reliably across platforms is a solved
+  # problem that is risky to reimplement; we delegate the low-level codec/stream
+  # work to just_audio and build all player *logic* (state, seeking, position
+  # stream wiring) ourselves on top of it.
+  just_audio: ^0.9.40
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^9.1.7
+  mocktail: ^1.0.4
+  flutter_lints: ^4.0.0
+
+  # Generates the custom launcher icon (bonus item) from a single source PNG.
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  remove_alpha_ios: true
