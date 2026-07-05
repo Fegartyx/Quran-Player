@@ -1,4 +1,4 @@
-package com.example.quran_player
+package com.app.quran_player
 
 import io.flutter.embedding.android.FlutterActivity
 
